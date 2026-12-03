@@ -190,9 +190,9 @@ gewünschten Werte wieder ein, beispielsweise Chance 30 und Cooldown 20.
 | `/prp list all` | Rassen- und klassenspezifische Schlüssel mit Herkunft auflisten |
 | `/prp status` | Aktuelle Einstellungen anzeigen |
 | `/prp <schlüssel>` | Versucht die Ausgabe eines Textes |
-| `/prp chance <0-100>` | Textchance als ganze Zahl einstellen |
-| `/prp cooldown <0-3600>` | Abklingzeit in ganzen Sekunden einstellen |
-| `/prp channel` | Aktuellen Kanal und Kanalbenutzung anzeigen |
+| `/prp chance [0-100]` | Textchance anzeigen oder als ganze Zahl einstellen |
+| `/prp cooldown [0-3600]` | Abklingzeit anzeigen oder in ganzen Sekunden einstellen |
+| `/prp channel` | Aktuellen Kanal anzeigen |
 | `/prp channel <kanal>` | `SAY`, `PARTY`, `RAID`, `INSTANCE_CHAT` oder `AUTO` einstellen |
 | `/prp language [deDE\|enUS\|frFR]` | RP-Ausgabesprache anzeigen oder setzen |
 
