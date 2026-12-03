@@ -2,7 +2,7 @@
 ## Title: Paladin RP
 ## Notes: Rollenspiel-Unterstützung für Paladine
 ## Author: Hannes
-## Version: 0.8.0
+## Version: 0.8.1
 
 ## SavedVariablesPerCharacter: PaladinRP_CharacterDB
 ## OptionalDeps: RPChatMod
@@ -47,6 +47,7 @@ core\Text.lua
 core\Chat.lua
 core\Cooldown.lua
 core\Ambient.lua
+core\CommandDiagnostics.lua
 core\Commands.lua
 
 PaladinRP.lua

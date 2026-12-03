@@ -1,3 +1,7 @@
+## Aktueller Quellstand: 0.8.1 (unveröffentlicht)
+
+Version `0.8.1` entspricht der TOC. Gemeinsame Konsolendiagnose und Hilfe, Rassentextchance und lesende Einstellungsabfragen ergänzt. Ambient-Vormerkung kann diagnostiziert werden, ohne sie zu verändern. Keine Änderungen an Textpools oder SavedVariables.
+
 # Changelog
 
 Aenderungen an PaladinRP werden in dieser Datei dokumentiert.

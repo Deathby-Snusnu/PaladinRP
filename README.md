@@ -1,3 +1,7 @@
+## Aktueller Quellstand: PaladinRP 0.8.1
+
+Version `0.8.1`: gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` sowie Abfragen ohne Wert für chance, cooldown, racial, language/lang und channel. Diagnoseausgaben bleiben lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
+
 ## Entwicklungsstand: Zorn der Gerechtigkeit und Erlösung (trilingual)
 
 Die Textpools der bereits registrierten Paladin-Fähigkeiten `RIGHTEOUS_FURY` (Zorn der Gerechtigkeit, Selbstzauber `mode="S"`) und `REDEMPTION` (Erlösung, freundliches Ziel `mode="F"`) wurden in `locales/deDE/Abilities.lua`, `locales/enUS/Abilities.lua` und `locales/frFR/Abilities.lua` additiv erweitert.
