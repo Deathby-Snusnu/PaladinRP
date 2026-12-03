@@ -1,3 +1,7 @@
+## Aktueller Quellstand: PaladinRP 0.8.1
+
+Version `0.8.1`: gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` sowie Abfragen ohne Wert für chance, cooldown, racial, language/lang und channel. Diagnoseausgaben bleiben lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
+
 ## Entwicklungsstand: Zorn der Gerechtigkeit und Erlösung (trilingual)
 
 Die Textpools der bereits registrierten Paladin-Fähigkeiten `RIGHTEOUS_FURY` (Zorn der Gerechtigkeit, Selbstzauber `mode="S"`) und `REDEMPTION` (Erlösung, freundliches Ziel `mode="F"`) wurden in `locales/deDE/Abilities.lua`, `locales/enUS/Abilities.lua` und `locales/frFR/Abilities.lua` additiv erweitert.
@@ -186,9 +190,9 @@ gewünschten Werte wieder ein, beispielsweise Chance 30 und Cooldown 20.
 | `/prp list all` | Rassen- und klassenspezifische Schlüssel mit Herkunft auflisten |
 | `/prp status` | Aktuelle Einstellungen anzeigen |
 | `/prp <schlüssel>` | Versucht die Ausgabe eines Textes |
-| `/prp chance <0-100>` | Textchance als ganze Zahl einstellen |
-| `/prp cooldown <0-3600>` | Abklingzeit in ganzen Sekunden einstellen |
-| `/prp channel` | Aktuellen Kanal und Kanalbenutzung anzeigen |
+| `/prp chance [0-100]` | Textchance anzeigen oder als ganze Zahl einstellen |
+| `/prp cooldown [0-3600]` | Abklingzeit anzeigen oder in ganzen Sekunden einstellen |
+| `/prp channel` | Aktuellen Kanal anzeigen |
 | `/prp channel <kanal>` | `SAY`, `PARTY`, `RAID`, `INSTANCE_CHAT` oder `AUTO` einstellen |
 | `/prp language [deDE\|enUS\|frFR]` | RP-Ausgabesprache anzeigen oder setzen |
 

@@ -103,7 +103,7 @@ end
 
 local function ShowHelp()
     print("|cffc79c6ePaladin RP|r")
-    print("/prp music on|off|status|chance 0-100")
+    addon.CommandHelp("/prp")
     print("/prp might")
     print("/prp wisdom")
     print("/prp protection")
@@ -249,6 +249,8 @@ function addon.HandleCommand(message)
     local command, argument = (message or ""):match("^%s*(%S+)%s*(.-)%s*$")
     command = command and command:lower() or "help"
     argument = argument or ""
+    if command == "?" then command = "help" end
+    if addon.HandleCommandQuery(command, argument, "/prp") then return end
     if command == "help" and argument == "" then
         ShowHelp()
         return
@@ -259,10 +261,10 @@ function addon.HandleCommand(message)
         return
     end
     if command == "status" and argument == "" then
-        addon.Notify(string.format("Chance: %g%% | Cooldown: %gs | Kanal: %s | Sprache: %s",
-            addon.db.textChance, addon.db.cooldown, addon.db.chatChannel, addon.GetOutputLanguage()))
+        addon.CommandStatus()
         return
     end
+    if command == "debug" and argument == "" then addon.CommandDebug("PALADIN", "0.8.1"); return end
     if command == "ambient" then HandleAmbient(argument); return end
     if command == "music" then HandleMusic(argument); return end
     local handler = handlers[command]
