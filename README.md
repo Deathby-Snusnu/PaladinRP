@@ -1,4 +1,8 @@
-## Aktueller Quellstand: PaladinRP 0.8.1
+## Aktueller Quellstand: PaladinRP 0.8.2
+
+Version `0.8.2`: YELL ist jetzt wie bei den übrigen Klassen als Chatkanal auswählbar und bleibt in SavedVariables erhalten. Die zentrale Sprachauswahl gilt auch für YELL; *...*-Emotes bleiben /me.
+
+## Historischer Quellstand: PaladinRP 0.8.1
 
 Version `0.8.1`: gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` sowie Abfragen ohne Wert für chance, cooldown, racial, language/lang und channel. Diagnoseausgaben bleiben lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 

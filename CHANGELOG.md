@@ -1,4 +1,11 @@
-## Aktueller Quellstand: 0.8.1 (unveröffentlicht)
+## Aktueller Quellstand: 0.8.2 (unveröffentlicht)
+
+Version `0.8.2` entspricht der TOC.
+
+- YELL als zulässiger gespeicherter Chatkanal, Konsolenhilfe und Validierung angeglichen.
+- Regression für YELL-Sprachauswahl, Emote-Vorrang und Speicherung.
+
+## Historischer Quellstand: 0.8.1 (unveröffentlicht)
 
 Version `0.8.1` entspricht der TOC. Gemeinsame Konsolendiagnose und Hilfe, Rassentextchance und lesende Einstellungsabfragen ergänzt. Ambient-Vormerkung kann diagnostiziert werden, ohne sie zu verändern. Keine Änderungen an Textpools oder SavedVariables.
 

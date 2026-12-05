@@ -2,7 +2,7 @@
 ## Title: Paladin RP
 ## Notes: Rollenspiel-Unterstützung für Paladine
 ## Author: Hannes
-## Version: 0.8.1
+## Version: 0.8.2
 
 ## SavedVariablesPerCharacter: PaladinRP_CharacterDB
 ## OptionalDeps: RPChatMod

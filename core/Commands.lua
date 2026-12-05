@@ -114,7 +114,7 @@ local function ShowHelp()
     print("/prp retribution")
     print("/prp help | list [racial|all] | status")
     print("/prp chance 0-100 | /prp cooldown 0-3600")
-    print("/prp channel [SAY|PARTY|RAID|INSTANCE_CHAT|AUTO]")
+    print("/prp channel [SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO]")
     print("/prp language deDE|enUS|frFR")
 end
 
@@ -122,7 +122,7 @@ local function HandleChannel(argument)
     if argument == "" then
         print(string.format(
             "|cffc79c6ePaladin RP:|r Aktueller Chatkanal: %s. " ..
-            "Benutzung: /prp channel SAY|PARTY|RAID|INSTANCE_CHAT|AUTO",
+            "Benutzung: /prp channel SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO",
             addon.db.chatChannel
         ))
         return
@@ -131,7 +131,7 @@ local function HandleChannel(argument)
     local channel = argument:upper()
     if not addon.channels[channel] then
         print("|cffff0000Paladin RP:|r Ungültiger Chatkanal. " ..
-            "Erlaubt sind SAY, PARTY, RAID, INSTANCE_CHAT und AUTO.")
+            "Erlaubt sind SAY, YELL, PARTY, RAID, INSTANCE_CHAT und AUTO.")
         return
     end
     addon.db.chatChannel = channel
@@ -264,7 +264,7 @@ function addon.HandleCommand(message)
         addon.CommandStatus()
         return
     end
-    if command == "debug" and argument == "" then addon.CommandDebug("PALADIN", "0.8.1"); return end
+    if command == "debug" and argument == "" then addon.CommandDebug("PALADIN", "0.8.2"); return end
     if command == "ambient" then HandleAmbient(argument); return end
     if command == "music" then HandleMusic(argument); return end
     local handler = handlers[command]
