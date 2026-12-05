@@ -9,7 +9,7 @@
 local _, addon = ...
 
 addon.channels = {
-    SAY = true, PARTY = true, RAID = true, INSTANCE_CHAT = true, AUTO = true,
+    SAY = true, YELL = true, PARTY = true, RAID = true, INSTANCE_CHAT = true, AUTO = true,
 }
 local RACIAL_LANGUAGE_IDS = {
     Human = 7, Dwarf = 6, Gnome = 13, NightElf = 2, Draenei = 35,

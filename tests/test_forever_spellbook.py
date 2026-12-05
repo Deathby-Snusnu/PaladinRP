@@ -80,7 +80,7 @@ class ForeverPaladinCoverageTests(unittest.TestCase):
                         entries.index("core/Text.lua"))
         self.assertLess(entries.index("locales/deDE/Abilities.lua"),
                         entries.index("core/Text.lua"))
-        self.assertIn("## Version: 0.8.1", source)
+        self.assertIn("## Version: 0.8.2", source)
 
     def test_judgement_alias_is_documented_and_compatible(self):
         core = (ROOT / "core" / "Text.lua").read_text(encoding="utf-8")

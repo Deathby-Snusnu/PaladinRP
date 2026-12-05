@@ -526,7 +526,7 @@ test("Bisherige Slash-Befehle und Kanalabfrage", function()
     state.login()
     state.command("")
     equal(state.messages[#state.messages - 1],
-        "/prp channel [SAY|PARTY|RAID|INSTANCE_CHAT|AUTO]")
+        "/prp channel [SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO]")
     equal(state.messages[#state.messages], "/prp language deDE|enUS|frFR")
     state.command(" ChAnCe 55 ")
     equal(env.PaladinRP_CharacterDB.textChance, 55)
@@ -886,6 +886,29 @@ test("Persönliche Paladin-Texte bleiben vor MusicRP", function()
 end)
 
 local failures = 0
+test("YELL is a persistent supported channel with shared language", function()
+    local env, app, state = newAddon({chatChannel="YELL"})
+    state.login()
+    equal(app.db.chatChannel,"YELL")
+    local calls = 0
+    env.RPChatMod = {GetChatLanguageID=function(channel)
+        calls=calls+1
+        equal(channel,"YELL")
+        return 6
+    end}
+    equal(app.SendText("Ruf"),true)
+    equal(state.sent[#state.sent].channel,"YELL")
+    equal(state.sent[#state.sent].language,6)
+    equal(app.SendText("*winkt.*"),true)
+    equal(state.sent[#state.sent].channel,"EMOTE")
+    equal(state.sent[#state.sent].language,nil)
+    equal(calls,1)
+    state.command("channel SAY")
+    equal(app.db.chatChannel,"SAY")
+    state.command("channel YELL")
+    equal(app.db.chatChannel,"YELL")
+end)
+
 for _, entry in ipairs(tests) do
     local ok, err = pcall(entry.callback)
     if ok then
