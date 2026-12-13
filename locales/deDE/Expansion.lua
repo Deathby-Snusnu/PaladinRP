@@ -80,3 +80,12 @@ for category, entries in pairs(voices) do
         end
     end
 end
+
+-- HAMMER_OF_WRATH is an enemy-targeted spell in the documented spellbook.
+local hammer = root.Abilities.HAMMER_OF_WRATH
+hammer.ziel = hammer.ziel or {}
+for _, line in ipairs({"%s, das Licht hat seinen letzten Einwand noch nicht erhoben.", "*schleudert einen goldenen Lichtbogen in Richtung %s.*"}) do
+    local found = false
+    for _, old in ipairs(hammer.ziel) do if old == line then found = true; break end end
+    if not found then hammer.ziel[#hammer.ziel+1] = line end
+end
