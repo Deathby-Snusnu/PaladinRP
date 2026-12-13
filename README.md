@@ -1,4 +1,8 @@
-## Aktueller Quellstand: PaladinRP 0.8.2
+## Aktueller Quellstand: PaladinRP 0.9.0
+
+Version `0.9.0`: erste dreisprachige Inhaltswelle. Die generische rekursive Expansion wurde durch eigenständige Sprachzeilen und Emotes für alle 52 dokumentierten Zauberbuchschlüssel sowie die beiden Rettungssegen ersetzt. GrandLexicon ist in DE/EN/FR vorhanden. Alle 14 vorhandenen Ambient-Profile besitzen alle fünf Kategorien mit einer individuellen Aussage und einer passenden gemeinsamen Kategorie-Geste; ursprüngliche Rassenformulierungen bleiben in passenden Kategorien erhalten. Die vier großen Segen und Hammer des Zorns erhalten eigene Zielvarianten. Noch keine vollständige inhaltliche Gleichheit der Poolgrößen; die Rassenprofile sind keine Spielbarkeitszusage. Keine neuen numerischen IDs, keine Änderungen an Chat, Zielauflösung oder SavedVariables. Bestehende Basis- und persönliche Texte bleiben erhalten. Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: PaladinRP 0.8.2
 
 Version `0.8.2`: YELL ist jetzt wie bei den übrigen Klassen als Chatkanal auswählbar und bleibt in SavedVariables erhalten. Die zentrale Sprachauswahl gilt auch für YELL; *...*-Emotes bleiben /me.
 

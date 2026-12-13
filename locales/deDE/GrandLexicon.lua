@@ -115,25 +115,9 @@ local racial = {
     Pandaren = {"Geduld ist kein Rückzug, sondern eine Form von Stärke.", "*atmet tief durch und neigt höflich den Kopf.*"},
     Skyborne = {"Auch hoch über den Wolken tragen wir Verantwortung füreinander.", "*lässt den Blick in die Ferne schweifen und legt die Hand aufs Herz.*"},
 }
+-- Keep original racial phrases once in a fitting category, not in every category.
 for race, texts in pairs(racial) do
-    local racePool = addon.localeData.deDE.ambientRacial and addon.localeData.deDE.ambientRacial[race]
-    if racePool == nil and type(addon.localeData.deDE.ambientRacial) == "table" then
-        racePool = {}
-        addon.localeData.deDE.ambientRacial[race] = racePool
-    end
-    if type(racePool) == "table" then
-        for _, category in ipairs({"PRAYER", "OATH", "REFLECTION", "VIGIL", "BLESSING"}) do
-            if type(racePool[category]) ~= "table" then
-                racePool[category] = {}
-                local genericPool = addon.localeData.deDE.ambient
-                    and addon.localeData.deDE.ambient[category]
-                if type(genericPool) == "table" then
-                    for _, phrase in ipairs(genericPool) do
-                        addUnique(racePool[category], phrase)
-                    end
-                end
-            end
-            for _, phrase in ipairs(texts) do addUnique(racePool[category], phrase) end
-        end
-    end
+    local racePool = assert(addon.localeData.deDE.ambientRacial[race], race)
+    addUnique(racePool.REFLECTION, texts[1])
+    addUnique(racePool.VIGIL, texts[2])
 end

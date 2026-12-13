@@ -95,3 +95,21 @@ addon.localeData.deDE.GreaterBlessings = {
         },
     },
 }
+
+-- Distinct friendly-target voices for greater blessings.
+local greater = addon.localeData.deDE.GreaterBlessings
+local targetVoices = {
+    MIGHT = {"Eure Gefährten mögen ihre Kraft füreinander einsetzen, %s.", "Mögen eure Reihen gemeinsam tragen, was allein zu schwer wäre.", "*hebt beide Hände über %s und die versammelten Gefährten.*"},
+    WISDOM = {"Möge kluger Rat eure Gefährten begleiten, %s.", "Lasst eure Reihen auch im Getöse einen klaren Gedanken bewahren.", "*zeichnet über %s ein Lichtzeichen, das sich über die Reihen verteilt.*"},
+    KINGS = {"Möge jeder an Eurer Seite aufrecht gehen, %s.", "Eure Gefährten tragen Würde auch ohne Krone.", "*neigt vor %s das Haupt und lässt einen goldenen Glanz über die Gefährten ziehen.*"},
+    SALVATION = {"Möge der feindliche Zorn Eure Gefährten verschonen, %s.", "Eure Reihen mögen ihren Auftrag erfüllen, ohne unnötig aufzufallen.", "*senkt vor %s die Hand, während der helle Schein über den Reihen verblasst.*"},
+}
+for key, lines in pairs(targetVoices) do
+    local node = assert(greater[key], key)
+    node.ziel = node.ziel or {}
+    for _, line in ipairs(lines) do
+        local found = false
+        for _, old in ipairs(node.ziel) do if old == line then found = true; break end end
+        if not found then node.ziel[#node.ziel+1] = line end
+    end
+end

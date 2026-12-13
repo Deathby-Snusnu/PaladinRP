@@ -457,7 +457,7 @@ test("Markierte Handlungen werden als /me gesendet", function()
     equal(#state.sent, sentCount)
 end)
 
-test("Deutsches Zusatzlexikon bleibt additiv und gültig", function()
+test("Dreisprachiges Zusatzlexikon und eigenständige Wachpools", function()
     local _, app, state = newAddon()
     state.login()
 
@@ -471,12 +471,16 @@ test("Deutsches Zusatzlexikon bleibt additiv und gültig", function()
 
     local generic = app.localeData.deDE.ambient.VIGIL
     local human = app.localeData.deDE.ambientRacial.Human.VIGIL
-    equal(#human, #generic + 2)
-    for index, phrase in ipairs(generic) do
-        equal(human[index], phrase, "Allgemeiner Wachtext")
+    assert(#human >= 2, "Eigenständiger menschlicher Wachpool")
+    local genericSet = {}
+    for _, phrase in ipairs(generic) do genericSet[phrase] = true end
+    for _, phrase in ipairs(human) do
+        assert(not genericSet[phrase], "Keine pauschale Kopie des allgemeinen Wachpools")
     end
     state.race = "Human"
-    equal(app.BuildAmbient("VIGIL"), generic[1])
+    equal(app.BuildAmbient("VIGIL"), human[1])
+    state.race = "UnknownRace"
+    equal(app.BuildAmbient("VIGIL"), generic[1], "Allgemeiner Fallback bleibt erhalten")
 
     local oath = app.localeData.deDE.ambient.OATH
     equal(oath[#oath - 3], "Mein Schild soll zuerst denen Schutz bieten, die hinter ihm Zuflucht suchen.")

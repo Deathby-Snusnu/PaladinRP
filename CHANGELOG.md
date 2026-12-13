@@ -1,4 +1,11 @@
-## Aktueller Quellstand: 0.8.2 (unveröffentlicht)
+## Aktueller Quellstand: 0.9.0 (unveröffentlicht)
+
+- Individuelle Originaldialoge und Emotes für 52 Zauberbuchschlüssel und SALVATION/GREATER_SALVATION in DE/EN/FR ersetzen die rekursive generische Expansion. Keine neuen Handler oder ID-Zuordnungen.
+- GrandLexicon-Fähigkeits-, Ambient- und Rassenformulierungen in EN/FR übersetzt, wiederholte Ambient-Kopien durch kategorisierte Profile ersetzt.
+- 70 kategorisierte Ambient-Pfade je Sprache (14 vorhandene Profile × fünf Kategorien); vier große Segen und Hammer des Zorns mit zielbezogenen Ergänzungen. Keine ungeprüfte neue Rassen-/Klassenkombination.
+- Versionsangaben synchronisiert; keine Änderungen an Chat, Zielauflösung, persönlichen Texten oder SavedVariables.
+
+## Historischer Quellstand: 0.8.2 (unveröffentlicht)
 
 Version `0.8.2` entspricht der TOC.
 
