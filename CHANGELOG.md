@@ -1,4 +1,9 @@
-## Aktueller Quellstand: 0.8.2 (unveröffentlicht)
+## Aktueller Quellstand: 0.9.0 (unveröffentlicht)
+
+- Individuelle Originaldialoge und Emotes für 52 Zauberbuchschlüssel und SALVATION/GREATER_SALVATION in DE/EN/FR ersetzen die rekursive generische Expansion. Keine neuen Handler oder ID-Zuordnungen.
+- Versionsangaben synchronisiert; keine Änderungen an Chat, Zielauflösung, persönlichen Texten oder SavedVariables.
+
+## Historischer Quellstand: 0.8.2 (unveröffentlicht)
 
 Version `0.8.2` entspricht der TOC.
 

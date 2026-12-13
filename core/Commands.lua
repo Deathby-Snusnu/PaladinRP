@@ -264,7 +264,7 @@ function addon.HandleCommand(message)
         addon.CommandStatus()
         return
     end
-    if command == "debug" and argument == "" then addon.CommandDebug("PALADIN", "0.8.2"); return end
+    if command == "debug" and argument == "" then addon.CommandDebug("PALADIN", "0.9.0"); return end
     if command == "ambient" then HandleAmbient(argument); return end
     if command == "music" then HandleMusic(argument); return end
     local handler = handlers[command]
