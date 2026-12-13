@@ -8,7 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class GrandLexiconTests(unittest.TestCase):
     def test_toc_load_order(self):
         toc = (ROOT / "PaladinRP.toc").read_text(encoding="utf-8")
-        self.assertIn("locales\\deDE\\GrandLexicon.lua", toc)
+        for lang in ("deDE", "enUS", "frFR"):
+            self.assertIn(f"locales\\{lang}\\GrandLexicon.lua", toc)
+            self.assertLess(toc.index(f"locales\\{lang}\\AmbientRacial.lua"), toc.index(f"locales\\{lang}\\GrandLexicon.lua"))
+            self.assertLess(toc.index(f"locales\\{lang}\\GrandLexicon.lua"), toc.index(f"locales\\{lang}\\Expansion.lua"))
         self.assertLess(toc.index("locales\\deDE\\AmbientRacial.lua"),
                         toc.index("locales\\deDE\\GrandLexicon.lua"))
         self.assertLess(toc.index("locales\\deDE\\GrandLexicon.lua"),

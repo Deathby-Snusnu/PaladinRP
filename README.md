@@ -1,6 +1,6 @@
 ## Aktueller Quellstand: PaladinRP 0.9.0
 
-Version `0.9.0`: erste dreisprachige Inhaltswelle. Die generische rekursive Expansion wurde durch eigenständige Sprachzeilen und Emotes für alle 52 dokumentierten Zauberbuchschlüssel sowie die beiden Rettungssegen ersetzt. Keine neuen numerischen IDs, keine Änderungen an Chat, Zielauflösung oder SavedVariables. Bestehende Basis- und persönliche Texte bleiben erhalten. Ingame-Abnahme ausstehend.
+Version `0.9.0`: erste dreisprachige Inhaltswelle. Die generische rekursive Expansion wurde durch eigenständige Sprachzeilen und Emotes für alle 52 dokumentierten Zauberbuchschlüssel sowie die beiden Rettungssegen ersetzt. GrandLexicon ist in DE/EN/FR vorhanden, ohne die allgemeinen Ambient-Listen in alle Rassenkategorien zu kopieren. Keine neuen numerischen IDs, keine Änderungen an Chat, Zielauflösung oder SavedVariables. Bestehende Basis- und persönliche Texte bleiben erhalten. Ingame-Abnahme ausstehend.
 
 ## Historischer Quellstand: PaladinRP 0.8.2
 

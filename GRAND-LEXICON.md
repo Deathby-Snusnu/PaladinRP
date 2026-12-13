@@ -1,28 +1,7 @@
-# Großes deutsches Paladin-Lexikon
+# Dreisprachiges Paladin-Lexikon (0.9.0)
 
-Diese Erweiterung ergänzt zusätzliche deutsche RP-Texte, ohne die bisherigen Textdateien zu überschreiben.
+Das frühere deutsche GrandLexicon besitzt jetzt englische und französische Gegenstücke. Die ursprünglichen 20 Fähigkeitspaare, 20 allgemeinen Ambient-Zeilen und 14 Rassenpaare werden in allen drei Sprachen geladen. Rassenpaare werden nur einmal in REFLECTION beziehungsweise VIGIL ergänzt, statt in jede der fünf Kategorien kopiert. Die eigenständigen AmbientRacial-Dateien enthalten die kategorisierten Profile. Allgemeine Ambient-Texte bleiben als getrennte Fallback-Pools erhalten.
 
-## Neue Inhalte
+Die 14 vorhandenen Rassentoken sind redaktionelle Profile, keine Aussage über aktuell spielbare Volk/Klasse-Kombinationen. Bestehende Quelldaten, persönliche Texte, Zielmodi, Makros und Chatpfade bleiben erhalten; die generische Expansion wurde durch eigene Fähigkeitsstimmen ersetzt.
 
-- Ergänzungen für Segen, Siegel, Auren und häufige Paladin-Fähigkeiten anhand ihrer vorhandenen internen Tokens.
-- Neue `/say`-Sprüche und durch `*...*` gekennzeichnete `/me`-Handlungen.
-- Zusätzliche Ambient-Texte in den fünf vorhandenen Kategorien `PRAYER`, `OATH`, `REFLECTION`, `VIGIL`, `BLESSING`.
-- Rassenbezogene Formulierungen für `Dwarf`, `Human`, `Undead`, `BloodElf`, `Draenei`, `Tauren`, `NightElf`, `Gnome`, `Troll`, `Orc`, `Goblin`, `Worgen`, `Pandaren` und `Skyborne`. Sie erscheinen für alle fünf Ambient-Kategorien, sofern der Client den entsprechenden Rassentoken liefert.
-- Bestehende Texte werden per `addUnique` ergänzt, nicht ersetzt oder dupliziert.
-
-## Grenzen
-
-Die Erweiterung ist zunächst **deDE**. Bestehende `enUS`- und `frFR`-Texte bleiben unverändert. Manche Rassen können auf einzelnen WoW-Versionen nicht als Paladin gespielt werden; ihre Texte stehen bereit, ohne daraus Spielkompatibilität abzuleiten. Die Fähigkeitserweiterungen sind an existierende Textpools gebunden und legen keine neuen Zauber-Handler an.
-
-Die Datei `locales/deDE/GrandLexicon.lua` wird nach den übrigen deutschen Textdaten und vor `locales/deDE/Expansion.lua` geladen. Die bestehenden deutschen Sprachdateien bleiben unverändert. Das verhindert, dass individuell gepflegte Bestandsdateien in diesem PR überschrieben werden.
-
-## Test
-
-Aus dem `PaladinRP`-Quellverzeichnis:
-
-```powershell
-python -m unittest discover -s tests -p test_grand_lexicon.py -v
-```
-
-Zusätzlich im Spiel mit verschiedenen Rassen, Fähigkeiten und manuellen
-Ambient-Aufrufen testen. Die Offline-Strukturtests ersetzen keinen Clienttest.
+Tests: `python -m unittest discover -s tests -v`, `lua5.1 tests/test_content_parity.lua` und Lua 5.4. Ingame-Abnahme ausstehend.

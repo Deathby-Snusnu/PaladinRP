@@ -1,6 +1,7 @@
 ## Aktueller Quellstand: 0.9.0 (unveröffentlicht)
 
 - Individuelle Originaldialoge und Emotes für 52 Zauberbuchschlüssel und SALVATION/GREATER_SALVATION in DE/EN/FR ersetzen die rekursive generische Expansion. Keine neuen Handler oder ID-Zuordnungen.
+- GrandLexicon-Fähigkeits-, Ambient- und Rassenformulierungen in EN/FR übersetzt, wiederholte Ambient-Kopien durch kategorisierte Profile ersetzt.
 - Versionsangaben synchronisiert; keine Änderungen an Chat, Zielauflösung, persönlichen Texten oder SavedVariables.
 
 ## Historischer Quellstand: 0.8.2 (unveröffentlicht)

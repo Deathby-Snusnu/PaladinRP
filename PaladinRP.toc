@@ -29,6 +29,7 @@ locales\enUS\Abilities.lua
 locales\enUS\Racial.lua
 locales\enUS\Ambient.lua
 locales\enUS\AmbientRacial.lua
+locales\enUS\GrandLexicon.lua
 locales\enUS\Expansion.lua
 locales\frFR\Blessings.lua
 locales\frFR\GreaterBlessings.lua
@@ -38,6 +39,7 @@ locales\frFR\Abilities.lua
 locales\frFR\Racial.lua
 locales\frFR\Ambient.lua
 locales\frFR\AmbientRacial.lua
+locales\frFR\GrandLexicon.lua
 locales\frFR\Expansion.lua
 locales\Finalize.lua
 
