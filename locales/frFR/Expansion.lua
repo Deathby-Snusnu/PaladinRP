@@ -72,11 +72,14 @@ local voices = {
 for category, entries in pairs(voices) do
     for key, lines in pairs(entries) do
         local node = assert(root[category] and root[category][key], category.."/"..key)
-        local pool = assert(node.gruppe, category.."/"..key.."/gruppe")
-        for _, line in ipairs(lines) do
-            local found = false
-            for _, old in ipairs(pool) do if old == line then found = true; break end end
-            if not found then pool[#pool+1] = line end
+        local pools = {(assert(node.gruppe, category.."/"..key.."/gruppe"))}
+        if node.ziel and #node.ziel > 0 then pools[#pools+1] = node.ziel end
+        for _, pool in ipairs(pools) do
+            for _, line in ipairs(lines) do
+                local found = false
+                for _, old in ipairs(pool) do if old == line then found = true; break end end
+                if not found then pool[#pool+1] = line end
+            end
         end
     end
 end
