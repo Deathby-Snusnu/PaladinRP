@@ -35,7 +35,7 @@ function addon.TryText(emote)
 
     local text = addon.BuildText(emote)
     if not text then
-        print("|cffff0000Paladin RP:|r Kein Text für " .. emote .. " vorhanden.")
+        addon.Notify("Kein Text für " .. emote .. " vorhanden.", "error")
         return false
     end
     if addon.SendText(text) then
@@ -53,8 +53,5 @@ eventFrame:SetScript("OnEvent", function()
     addon.isPaladin = class == "PALADIN"
     addon.ready = true
     addon.StartAmbientSystem()
-    print("|cffc79c6ePaladin RP|r geladen. Befehl: |cffffd100/prp|r")
-    if not addon.isPaladin then
-        addon.Notify("Kein Paladin: Einstellungen verfügbar, RP-Ausgabe deaktiviert.")
-    end
+    addon.Console.Login()
 end)

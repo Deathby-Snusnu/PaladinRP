@@ -1,4 +1,8 @@
-## Aktueller Quellstand: 0.9.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.9.1 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: 0.9.0 (unveröffentlicht)
 
 - Individuelle Originaldialoge und Emotes für 52 Zauberbuchschlüssel und SALVATION/GREATER_SALVATION in DE/EN/FR ersetzen die rekursive generische Expansion. Keine neuen Handler oder ID-Zuordnungen.
 - GrandLexicon-Fähigkeits-, Ambient- und Rassenformulierungen in EN/FR übersetzt, wiederholte Ambient-Kopien durch kategorisierte Profile ersetzt.

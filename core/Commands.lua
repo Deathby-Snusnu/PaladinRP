@@ -102,26 +102,26 @@ local function ShowDynamicList(mode, kind)
 end
 
 local function ShowHelp()
-    print("|cffc79c6ePaladin RP|r")
+    addon.Notify(addon.Console.L("Hilfe", "Help", "Aide"))
     addon.CommandHelp("/prp")
-    print("/prp might")
-    print("/prp wisdom")
-    print("/prp protection")
-    print("/prp freedom")
-    print("/prp kings")
-    print("/prp devotion")
-    print("/prp judgement | holy_strike | holy_shield")
-    print("/prp retribution")
-    print("/prp help | list [racial|all] | status")
-    print("/prp chance 0-100 | /prp cooldown 0-3600")
-    print("/prp channel [SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO]")
-    print("/prp language deDE|enUS|frFR")
+    addon.Notify("/prp might")
+    addon.Notify("/prp wisdom")
+    addon.Notify("/prp protection")
+    addon.Notify("/prp freedom")
+    addon.Notify("/prp kings")
+    addon.Notify("/prp devotion")
+    addon.Notify("/prp judgement | holy_strike | holy_shield")
+    addon.Notify("/prp retribution")
+    addon.Notify("/prp help | list [racial|all] | status")
+    addon.Notify("/prp chance 0-100 | /prp cooldown 0-3600")
+    addon.Notify("/prp channel [SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO]")
+    addon.Notify("/prp language deDE|enUS|frFR")
 end
 
 local function HandleChannel(argument)
     if argument == "" then
-        print(string.format(
-            "|cffc79c6ePaladin RP:|r Aktueller Chatkanal: %s. " ..
+        addon.Notify(string.format(
+            "Aktueller Chatkanal: %s. " ..
             "Benutzung: /prp channel SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO",
             addon.db.chatChannel
         ))
@@ -130,32 +130,32 @@ local function HandleChannel(argument)
 
     local channel = argument:upper()
     if not addon.channels[channel] then
-        print("|cffff0000Paladin RP:|r Ungültiger Chatkanal. " ..
-            "Erlaubt sind SAY, YELL, PARTY, RAID, INSTANCE_CHAT und AUTO.")
+        addon.Notify("Ungültiger Chatkanal. " ..
+            "Erlaubt sind SAY, YELL, PARTY, RAID, INSTANCE_CHAT und AUTO.", "error")
         return
     end
     addon.db.chatChannel = channel
-    print(string.format("|cffc79c6ePaladin RP:|r Chatkanal auf %s gesetzt.", channel))
+    addon.Notify(string.format("Chatkanal auf %s gesetzt.", channel))
 end
 
 local function HandleChance(argument)
     local value = tonumber(argument)
     if not argument:match("^%d+$") or not addon.ValidNumber(value, 100) then
-        print("Benutzung: /prp chance <ganze Zahl 0-100>")
+        addon.Notify("Benutzung: /prp chance <ganze Zahl 0-100>")
         return
     end
     addon.db.textChance = value
-    print(string.format("|cffc79c6ePaladin RP:|r Textchance: %d%%", value))
+    addon.Notify(string.format("Textchance: %d%%", value))
 end
 
 local function HandleCooldown(argument)
     local value = tonumber(argument)
     if not argument:match("^%d+$") or not addon.ValidNumber(value, 3600) then
-        print("Benutzung: /prp cooldown <ganze Zahl 0-3600>")
+        addon.Notify("Benutzung: /prp cooldown <ganze Zahl 0-3600>")
         return
     end
     addon.db.cooldown = value
-    print(string.format("|cffc79c6ePaladin RP:|r Cooldown: %d Sekunden", value))
+    addon.Notify(string.format("Cooldown: %d Sekunden", value))
 end
 
 local function HandleLanguage(argument)
@@ -264,7 +264,7 @@ function addon.HandleCommand(message)
         addon.CommandStatus()
         return
     end
-    if command == "debug" and argument == "" then addon.CommandDebug("PALADIN", "0.9.0"); return end
+    if command == "debug" and argument == "" then addon.CommandDebug("PALADIN"); return end
     if command == "ambient" then HandleAmbient(argument); return end
     if command == "music" then HandleMusic(argument); return end
     local handler = handlers[command]
