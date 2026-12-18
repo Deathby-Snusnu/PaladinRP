@@ -1,4 +1,8 @@
-## Aktueller Quellstand: PaladinRP 0.9.0
+## Aktueller Quellstand: 0.9.1 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: PaladinRP 0.9.0
 
 Version `0.9.0`: erste dreisprachige Inhaltswelle. Die generische rekursive Expansion wurde durch eigenständige Sprachzeilen und Emotes für alle 52 dokumentierten Zauberbuchschlüssel sowie die beiden Rettungssegen ersetzt. GrandLexicon ist in DE/EN/FR vorhanden. Alle 14 vorhandenen Ambient-Profile besitzen alle fünf Kategorien mit einer individuellen Aussage und einer passenden gemeinsamen Kategorie-Geste; ursprüngliche Rassenformulierungen bleiben in passenden Kategorien erhalten. Die vier großen Segen und Hammer des Zorns erhalten eigene Zielvarianten. Noch keine vollständige inhaltliche Gleichheit der Poolgrößen; die Rassenprofile sind keine Spielbarkeitszusage. Keine neuen numerischen IDs, keine Änderungen an Chat, Zielauflösung oder SavedVariables. Bestehende Basis- und persönliche Texte bleiben erhalten. Ingame-Abnahme ausstehend.
 

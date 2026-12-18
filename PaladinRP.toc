@@ -1,13 +1,14 @@
 ## Interface: 16001
-## Title: Paladin RP
+## Title: PaladinRP
 ## Notes: Rollenspiel-Unterstützung für Paladine
 ## Author: Hannes
-## Version: 0.9.0
+## Version: 0.9.1
 
 ## SavedVariablesPerCharacter: PaladinRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
 config\Settings.lua
+core\Console.lua
 
 locales\Init.lua
 data\ForeverSpellbook.lua
