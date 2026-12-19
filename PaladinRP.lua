@@ -22,7 +22,11 @@ function addon.TryText(emote)
         return false
     end
     if type(emote) ~= "string" or emote == "" then
-        addon.Notify(L("Benutzung: /prp <textschlüssel>. /prp list zeigt alle Texte.", "Usage: /prp <key>. /prp list lists all texts.", "Utilisation : /prp <clé>. /prp list affiche tous les textes."))
+        addon.Notify(L(
+            "Benutzung: /prp <textschlüssel>. /prp list zeigt die verfügbaren Textschlüssel.",
+            "Usage: /prp <key>. /prp list shows the available text keys.",
+            "Utilisation : /prp <clé>. /prp list affiche les clés de texte disponibles."
+        ))
         return false
     end
     if addon.FlushPendingAmbient and addon.FlushPendingAmbient() then return true end
