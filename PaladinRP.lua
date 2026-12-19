@@ -7,21 +7,26 @@
 
 -- Login und globale öffentliche API des AddOns.
 local _, addon = ...
+local L = addon.Console.L
 
 PaladinRP = addon
 addon.ready = false
 
 function addon.TryText(emote)
     if not addon.ready then
-        addon.Notify("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.")
+        addon.Notify(L("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.", "Not loaded yet. Wait for PLAYER_LOGIN.", "Pas encore chargé. Attendez PLAYER_LOGIN."))
         return false
     end
     if not addon.isPaladin then
-        addon.Notify("RP-Texte sind nur für Paladine verfügbar.")
+        addon.Notify(L("RP-Texte sind nur für Paladine verfügbar.", "RP texts are only available for paladins.", "Textes RP réservés aux paladins."))
         return false
     end
     if type(emote) ~= "string" or emote == "" then
-        addon.Notify("Benutzung: /prp <textschlüssel>. /prp list zeigt alle Texte.")
+        addon.Notify(L(
+            "Benutzung: /prp <textschlüssel>. /prp list zeigt die verfügbaren Textschlüssel.",
+            "Usage: /prp <key>. /prp list shows the available text keys.",
+            "Utilisation : /prp <clé>. /prp list affiche les clés de texte disponibles."
+        ))
         return false
     end
     if addon.FlushPendingAmbient and addon.FlushPendingAmbient() then return true end
@@ -35,7 +40,7 @@ function addon.TryText(emote)
 
     local text = addon.BuildText(emote)
     if not text then
-        addon.Notify("Kein Text für " .. emote .. " vorhanden.", "error")
+        addon.Notify(L("Kein Text für ", "No text for ", "Aucun texte pour ") .. emote .. L(" vorhanden.", " available.", " disponible."), "error")
         return false
     end
     if addon.SendText(text) then
