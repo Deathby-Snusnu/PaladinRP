@@ -6,6 +6,7 @@
 -- file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 local _, addon = ...
+local L = addon.Console.L
 
 
 function addon.GetPlayerRaceToken()
@@ -29,7 +30,7 @@ end
 
 function addon.InitializeDatabase()
     if PaladinRP_CharacterDB ~= nil and type(PaladinRP_CharacterDB) ~= "table" then
-        addon.Notify("Ungültige gespeicherte Einstellungen; Standardwerte werden geladen.", "warning")
+        addon.Notify(L("Ungültige gespeicherte Einstellungen; Standardwerte werden geladen.", "Invalid saved settings; loading defaults.", "Réglages enregistrés invalides ; chargement des valeurs par défaut."), "warning")
         PaladinRP_CharacterDB = nil
     end
     PaladinRP_CharacterDB = PaladinRP_CharacterDB or {}
@@ -37,7 +38,7 @@ function addon.InitializeDatabase()
     for _, key in ipairs({ "textChance", "racialTextChance", "cooldown" }) do
         local maximum = (key == "textChance" or key == "racialTextChance") and 100 or 3600
         if db[key] ~= nil and not addon.ValidNumber(db[key], maximum) then
-            addon.Notify("Ungültiger Wert für " .. key .. "; Standardwert wird geladen.", "warning")
+            addon.Notify(L("Ungültiger Wert für ", "Invalid value for ", "Valeur invalide pour ") .. key .. L("; Standardwert wird geladen.", "; loading default.", " ; chargement de la valeur par défaut."), "warning")
             db[key] = nil
         end
         if db[key] == nil then
@@ -45,17 +46,17 @@ function addon.InitializeDatabase()
         end
     end
     if db.chatChannel ~= nil and not addon.channels[db.chatChannel] then
-        addon.Notify("Ungültiger Chatkanal; Standardkanal wird geladen.", "warning")
+        addon.Notify(L("Ungültiger Chatkanal; Standardkanal wird geladen.", "Invalid chat channel; loading default.", "Canal invalide ; chargement du canal par défaut."), "warning")
         db.chatChannel = nil
     end
     db.chatChannel = db.chatChannel or addon.defaults.chatChannel
     if db.personalTexts ~= nil and type(db.personalTexts) ~= "table" then
-        addon.Notify("Ungültige eigene Texte; Textsammlung wird zurückgesetzt.", "warning")
+        addon.Notify(L("Ungültige eigene Texte; Textsammlung wird zurückgesetzt.", "Invalid personal texts; text collection reset.", "Textes personnels invalides ; collection réinitialisée."), "warning")
         db.personalTexts = nil
     end
     db.personalTexts = db.personalTexts or {}
     if db.outputLanguage ~= nil and not addon.outputLanguages[db.outputLanguage] then
-        addon.Notify("Ungueltige Ausgabesprache; Deutsch wird verwendet.", "warning")
+        addon.Notify(L("Ungültige Ausgabesprache; Deutsch wird verwendet.", "Invalid output language; using German.", "Langue de sortie invalide ; utilisation de l’allemand."), "warning")
         db.outputLanguage = nil
     end
     db.outputLanguage = db.outputLanguage or addon.defaults.outputLanguage

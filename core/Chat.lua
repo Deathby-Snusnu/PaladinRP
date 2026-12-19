@@ -7,6 +7,7 @@
 
 -- Kanalauswahl, Volkssprache und Ausgabe über die Client-API.
 local _, addon = ...
+local L = addon.Console.L
 
 addon.channels = {
     SAY = true, YELL = true, PARTY = true, RAID = true, INSTANCE_CHAT = true, AUTO = true,
@@ -35,14 +36,14 @@ end
 function addon.GetChatChannel()
     local configuredChannel = addon.db.chatChannel
     if not addon.channels[configuredChannel] then
-        addon.Notify("Ungültiger Chatkanal. Nutzt /prp channel.")
+        addon.Notify(L("Ungültiger Chatkanal. Nutzt /prp channel.", "Invalid channel. Use /prp channel.", "Canal invalide. Utilisez /prp channel."))
         return nil
     end
     if configuredChannel ~= "AUTO" then
         if configuredChannel == "PARTY" and not IsInGroup()
             or configuredChannel == "RAID" and not IsInRaid()
             or configuredChannel == "INSTANCE_CHAT" and not IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then
-            addon.Notify("Der eingestellte Chatkanal ist hier nicht verfügbar. Nutzt /prp channel AUTO.")
+            addon.Notify(L("Der eingestellte Chatkanal ist hier nicht verfügbar. Nutzt /prp channel AUTO.", "The selected channel is unavailable here. Use /prp channel AUTO.", "Canal choisi indisponible ici. Utilisez /prp channel AUTO."))
             return nil
         end
         return configuredChannel
@@ -64,14 +65,14 @@ local function PrepareText(text)
     local endsWithStar = text:sub(-1) == "*"
 
     if startsWithStar ~= endsWithStar then
-        addon.Notify("Text nicht gesendet: fehlerhafte Emote-Markierung.")
+        addon.Notify(L("Text nicht gesendet: fehlerhafte Emote-Markierung.", "Text not sent: invalid emote markup.", "Texte non envoyé : balisage d’emote incorrect."))
         return nil, nil
     end
 
     if startsWithStar and endsWithStar then
         local emoteText = text:sub(2, -2):match("^%s*(.-)%s*$")
         if not emoteText or emoteText == "" then
-            addon.Notify("Text nicht gesendet: leeres Emote.")
+            addon.Notify(L("Text nicht gesendet: leeres Emote.", "Text not sent: empty emote.", "Texte non envoyé : emote vide."))
             return nil, nil
         end
         return emoteText, true
@@ -82,7 +83,7 @@ end
 
 function addon.SendText(text)
     if type(text) ~= "string" or text == "" then
-        addon.Notify("Kein nutzbarer Text vorhanden.")
+        addon.Notify(L("Kein nutzbarer Text vorhanden.", "No usable text available.", "Aucun texte utilisable."))
         return false
     end
 
@@ -92,7 +93,7 @@ function addon.SendText(text)
     end
 
     if #message > 255 or message:find("[\r\n]") or message:find("|", 1, true) then
-        addon.Notify("Text nicht gesendet: maximal 255 Bytes, keine Zeilenumbrüche oder Chat-Markierungen.")
+        addon.Notify(L("Text nicht gesendet: maximal 255 Bytes, keine Zeilenumbrüche oder Chat-Markierungen.", "Text not sent: maximum 255 bytes, no line breaks or chat markup.", "Texte non envoyé : 255 octets maximum, sans saut de ligne ni balisage de chat."))
         return false
     end
 
@@ -101,7 +102,7 @@ function addon.SendText(text)
         return false
     end
     if not C_ChatInfo or type(C_ChatInfo.SendChatMessage) ~= "function" then
-        addon.Notify("Dieser Client stellt keine unterstützte Chat-API bereit.")
+        addon.Notify(L("Dieser Client stellt keine unterstützte Chat-API bereit.", "This client provides no supported chat API.", "Ce client ne fournit pas d’API de chat compatible."))
         return false
     end
     local languageID = nil
