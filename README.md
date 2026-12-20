@@ -1,3 +1,5 @@
+# Readme
+
 ## Aktueller Quellstand: 0.9.3 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -69,9 +71,9 @@ Jeder Pool bietet eine gesprochene und eine `/me`-Variante. Auch Bogen- und Schu
 
 MusicRP ist **standardmäßig ausgeschaltet**. Bei einem aktivierten MusicRP werden passende Texte nach den persönlichen Texten und vor den regulären Rassen-/Klassentexten ausgewählt. Die normale RP-Ausgabechance, Cooldown- und Chatprüfung gelten weiterhin. Fehlt eine MusicRP-Variante, bleiben die bisherigen Texte unverändert verfügbar.
 
-# Paladin RP
+## Paladin RP
 
-## Beschreibung
+### Beschreibung
 
 Paladin RP enthält deutsche, englische und französische Rollenspieltexte zu
 Segen, großen Segen, Auren, Siegeln, Fähigkeiten und Völkern.
@@ -128,7 +130,7 @@ Das ist ein Textkatalog, **keine Aussage darüber, ob dein Paladin die
 entsprechende Fähigkeit bereits gelernt hat**. Manche erfordern Talente,
 passende Stufen oder ein bestimmtes Volk.
 
-Quelle: https://foreverchanges.pro/de/spellbook/paladin
+Quelle: <https://foreverchanges.pro/de/spellbook/paladin>
 
 ### Richturteil
 

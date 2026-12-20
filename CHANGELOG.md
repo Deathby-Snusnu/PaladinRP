@@ -1,3 +1,5 @@
+# Changelog
+
 ## Aktueller Quellstand: 0.9.3 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -28,8 +30,6 @@ Version `0.8.2` entspricht der TOC.
 
 Version `0.8.1` entspricht der TOC. Gemeinsame Konsolendiagnose und Hilfe, Rassentextchance und lesende Einstellungsabfragen ergänzt. Ambient-Vormerkung kann diagnostiziert werden, ohne sie zu verändern. Keine Änderungen an Textpools oder SavedVariables.
 
-# Changelog
-
 Aenderungen an PaladinRP werden in dieser Datei dokumentiert.
 
 ## Aktueller Quellstand: 0.8.0 (unveröffentlicht)
@@ -58,7 +58,7 @@ Aenderungen an PaladinRP werden in dieser Datei dokumentiert.
 - TOC-Version, persoenlichen Fallback, Zielregeln und Locale-Erweiterungen
   am aktuellen Code ausgerichtet; gemeinsame Anleitungen verlinkt.
 
-### Geaendert
+### Änderungen
 
 - `HAMMER_OF_WRATH` als kanonischen Schluessel eingefuehrt; bestehende
   `HAMMER`-Makros und persoenliche Texte bleiben kompatibel.
@@ -127,7 +127,7 @@ Aenderungen an PaladinRP werden in dieser Datei dokumentiert.
 
 ## [0.1.0] - 2026-10-06
 
-### Hinzugefuegt
+### Hinzugefügt
 
 - Grundstruktur des WoW-Addons mit TOC-Metadaten und charakterbezogen
   gespeicherten Einstellungen.
