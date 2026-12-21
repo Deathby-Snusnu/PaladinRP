@@ -106,6 +106,7 @@ end
 local function ShowHelp()
     addon.Notify(addon.Console.L("Hilfe", "Help", "Aide"))
     addon.CommandHelp("/prp")
+    addon.Notify("/prp personal chance [0-100]")
     addon.Notify("/prp might")
     addon.Notify("/prp wisdom")
     addon.Notify("/prp protection")
@@ -260,6 +261,7 @@ function addon.HandleCommand(message)
     command = command and command:lower() or "help"
     argument = argument or ""
     if command == "?" then command = "help" end
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(command, argument, "/prp") then return end
     if addon.HandleCommandQuery(command, argument, "/prp") then return end
     if command == "help" and argument == "" then
         ShowHelp()
