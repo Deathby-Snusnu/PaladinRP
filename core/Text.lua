@@ -7,6 +7,52 @@
 
 local _, addon = ...
 
+-- A missing/invalid setting keeps the historical personal-first behavior.
+function addon.GetPersonalTextChance()
+    local chance = type(addon.db) == "table" and addon.db.personalTextChance
+    if type(chance) ~= "number" or chance ~= chance or chance < 0 or chance > 100
+        or chance ~= math.floor(chance) then return 100 end
+    return chance
+end
+
+-- Selection only: never send chat, bypass a gate or change a pool.
+-- In mixed mode, an unavailable preferred source falls back to the other.
+function addon.SelectPersonalOrStandard(personal, standard)
+    local chance = addon.GetPersonalTextChance()
+    if chance == 0 then return standard() end
+    if chance == 100 or math.random(100) <= chance then
+        local line = personal()
+        if line then return line end
+        return standard()
+    end
+    local line = standard()
+    if line then return line end
+    return personal()
+end
+
+-- Multiword command leaves existing custom PERSONAL keys callable.
+function addon.HandlePersonalChanceCommand(command, argument, slash)
+    if command ~= "personal" then return false end
+    local op, value = (argument or ""):match("^%s*(%S*)%s*(.-)%s*$")
+    if op:lower() ~= "chance" then return false end
+    if type(addon.db) ~= "table" then return true end
+    local L = addon.Console.L
+    if value ~= "" then
+        local chance = tonumber(value)
+        if not chance or chance ~= chance or chance < 0 or chance > 100
+            or chance ~= math.floor(chance) then
+            addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. slash .. " personal chance 0-100", "error")
+            return true
+        end
+        addon.db.personalTextChance = chance
+    end
+    addon.Notify(string.format(L("Persönliche Textpriorität: %d%%", "Personal text priority: %d%%",
+        "Priorité des textes personnels : %d%%"), addon.GetPersonalTextChance()))
+    return true
+end
+
+
+
 -- Optional locale-specific, per-character overrides. Do not initialize,
 -- migrate or delete stored maps: missing/malformed values simply fall back.
 function addon.GetLocalizedPersonalTexts()
@@ -202,28 +248,33 @@ function addon.BuildText(key)
     local originalKey = key
     key = LEGACY_KEY_ALIASES[key] or key
     local targetName = ResolveTargetName(key)
-    local localized = addon.GetLocalizedPersonalText(key, targetName)
-        or addon.GetLocalizedPersonalText(originalKey, targetName)
-        or (key == "HAMMER_OF_WRATH" and addon.GetLocalizedPersonalText("HAMMER", targetName))
-    if localized then return localized end
-    local personal = addon.db.personalTexts and
-        (addon.db.personalTexts[key] or addon.db.personalTexts[originalKey]
-            or (key == "HAMMER_OF_WRATH" and addon.db.personalTexts.HAMMER))
-    if personal then
-        local text = ChooseText(personal, targetName)
-        if text then return text end
+    local function personalText()
+        local localized = addon.GetLocalizedPersonalText(key, targetName)
+            or addon.GetLocalizedPersonalText(originalKey, targetName)
+            or (key == "HAMMER_OF_WRATH" and addon.GetLocalizedPersonalText("HAMMER", targetName))
+        if localized then return localized end
+        local personal = addon.db.personalTexts and
+            (addon.db.personalTexts[key] or addon.db.personalTexts[originalKey]
+                or (key == "HAMMER_OF_WRATH" and addon.db.personalTexts.HAMMER))
+        if personal then
+            local text = ChooseText(personal, targetName)
+            if text then return text end
+        end
     end
-    if addon.ChooseMusicText then
-        local music = addon.ChooseMusicText(key)
-        if music then return music end
-    end
-    local pool = addon.GetTextPool(key)
-    local text = ChooseText(pool, targetName)
-    if text or targetName then return text end
+    local function standardText()
+        if addon.ChooseMusicText then
+            local music = addon.ChooseMusicText(key)
+            if music then return music end
+        end
+        local pool = addon.GetTextPool(key)
+        local text = ChooseText(pool, targetName)
+        if text or targetName then return text end
 
-    local language = addon.GetOutputLanguage()
-    pool = FindLocalePool(language, key, true) or FindLocalePool("deDE", key, true)
-    return ChooseText(pool, targetName)
+        local language = addon.GetOutputLanguage()
+        pool = FindLocalePool(language, key, true) or FindLocalePool("deDE", key, true)
+        return ChooseText(pool, targetName)
+    end
+    return addon.SelectPersonalOrStandard(personalText, standardText)
 end
 
 addon.ChooseStructuredText = ChooseText
